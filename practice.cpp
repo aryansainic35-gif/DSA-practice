@@ -266,98 +266,245 @@
 // }
 
 
+// #include <iostream>
+// using namespace std;
+
+// class Node {
+// public :
+    
+//     int data;
+//     Node* next;
+
+//     Node(int val) {
+//         data = val;
+//         next = NULL;
+//     }
+// };
+
+// class List {
+//     Node* head;
+//     Node* tail;
+
+// public :
+//     List() {
+//         head = tail = NULL;
+//     }
+
+//     void push_front(int val) {
+//         Node* newNode = new Node(val);
+
+//         if(head == NULL) {
+//             head = tail = newNode;
+//             return;
+//         } else {
+//             newNode->next = head;
+//             head = newNode;
+//         }
+//     }
+
+//     void push_back(int val) {
+//         Node* newNode = new Node(val);
+
+//         if(head == NULL) {
+//             head = tail = newNode;
+//             return;
+//         } else {
+//             tail->next = newNode;
+//             tail = newNode;
+//         }
+//     }
+
+//     void pop_front() {
+//         if(head == NULL) {
+//             cout << "List is empty\n";
+//             return;
+//         }
+//         Node* temp = head;
+//         head = head->next;
+//         temp->next = NULL;
+
+//         delete temp;
+//     }
+
+//     void pop_back() {
+//         if(head == NULL) {
+//             cout << "list is empty\n";
+//             return;
+//         }
+//         Node* temp = head;
+//     }
+
+//     void printLL() {
+//         Node* temp = head;
+
+//         while(temp != NULL) {
+//             cout << temp->data << " ";
+//             temp = temp->next;
+//         }
+//         cout << "NULL" << endl;
+//     }
+
+// };
+
+// int main() {
+//     List ll;
+
+//     ll.push_front(3);
+//     ll.push_front(2);
+//     ll.push_front(1);
+
+//     ll.push_back(4);
+
+//     ll.pop_front();
+
+//     ll.printLL();
+
+//     return 0;
+// }
+
+// #include <iostream>
+// #include <list>
+// #include <queue>
+// using namespace std;
+
+// class Graph {
+//     int V;
+//     list<int> *l;
+// public :
+//     Graph(int V) {
+//         this->V = V;
+//         l = new list<int> [V];
+//     }
+//     void addEdge(int u, int v) {
+//         l[u].push_back(v);
+//         l[v].push_back(u);
+//     }
+//     void printAdjList() {
+//         for(int i=0; i<V; i++) {
+//             cout << i << " ";
+//             for(int neigh : l[i]) {
+//                 cout << neigh << " ";
+//             }
+//             cout << endl;
+//         }
+//     }
+//     void bfs() {
+//         queue<int> Q;
+//         vector<bool> vis(V, false);
+
+//         Q.push(0);
+//         vis[0] = true;
+
+//         while(Q.size() > 0) {
+//             int u = Q.front();
+//             Q.pop();
+
+//             cout << u << " ";
+//             for(int v : l[u]) {
+//                 if(!vis[v]) {
+//                     vis[v] = true;
+//                     Q.push(v);
+//                 }
+//             }
+//         }
+//         cout << endl;
+
+//     }
+// };
+// int main() {
+//     Graph g(5);
+//     g.addEdge(0, 1);
+//     g.addEdge(1, 2);
+//     g.addEdge(1, 3);
+//     g.addEdge(2, 4);
+    
+//     g.bfs();
+//     return 0;
+// }
+
+
 #include <iostream>
+#include <list>
+#include <queue>
 using namespace std;
 
-class Node {
+class Graph {
+    int V;
+    list<int> *l;
 public :
-    
-    int data;
-    Node* next;
 
-    Node(int val) {
-        data = val;
-        next = NULL;
+    Graph(int V) {
+        this->V = V;
+        l = new list<int> [V];
     }
-};
-
-class List {
-    Node* head;
-    Node* tail;
-
-public :
-    List() {
-        head = tail = NULL;
+    void addEdge(int u, int v) {
+        l[u].push_back(v);
+        l[v].push_back(u);
     }
+    // void printAdjList() {
+    //     for(int i=0; i<V; i++) {
+    //         cout << i << " ";
+    //         for(int neigh : l[i]) {
+    //             cout << neigh << " ";
+    //         }
+    //         cout << endl;
+    //     }
+    // }
+    void bfs() {
+        queue<int> Q;
+        vector<bool> vis(V, false);
 
-    void push_front(int val) {
-        Node* newNode = new Node(val);
+        Q.push(0);
+        vis[0] = true;
 
-        if(head == NULL) {
-            head = tail = newNode;
-            return;
-        } else {
-            newNode->next = head;
-            head = newNode;
+        while(Q.size() > 0) {
+            int u = Q.front();
+            Q.pop();
+
+            cout << u << " ";
+            for(int v : l[u]) {
+                if(!vis[v]) {
+                    vis[v] = true;
+                    Q.push(v);
+                }
+            }
+        }
+        cout << endl;
+    }
+    void dfsHelper(int u, vector<bool> &vis) {
+        cout << u << " ";
+        vis[0] = true;
+
+        for(int v : l[u]) {
+            if(!vis[v]) {
+                vis[v] = true;
+                dfsHelper(v, vis);
+            }
         }
     }
+    void dfs() {
+        int src = 0;
+        vector<bool> vis(V, false);
 
-    void push_back(int val) {
-        Node* newNode = new Node(val);
-
-        if(head == NULL) {
-            head = tail = newNode;
-            return;
-        } else {
-            tail->next = newNode;
-            tail = newNode;
-        }
+        dfsHelper(src, vis);
+        cout << endl;
     }
-
-    void pop_front() {
-        if(head == NULL) {
-            cout << "List is empty\n";
-            return;
-        }
-        Node* temp = head;
-        head = head->next;
-        temp->next = NULL;
-
-        delete temp;
-    }
-
-    void pop_back() {
-        if(head == NULL) {
-            cout << "list is empty\n";
-            return;
-        }
-        Node* temp = head;
-    }
-
-    void printLL() {
-        Node* temp = head;
-
-        while(temp != NULL) {
-            cout << temp->data << " ";
-            temp = temp->next;
-        }
-        cout << "NULL" << endl;
-    }
-
 };
 
 int main() {
-    List ll;
+    Graph g(5);
 
-    ll.push_front(3);
-    ll.push_front(2);
-    ll.push_front(1);
+    g.addEdge(0, 1);
+    g.addEdge(1, 2);
+    g.addEdge(1, 3);
+    g.addEdge(2, 4);
 
-    ll.push_back(4);
+    //g.printAdjList();
+    cout << "bfs : " << endl;
+    g.bfs();
 
-    ll.pop_front();
-
-    ll.printLL();
+    cout << "dfs : " << endl;
+    g.dfs();
 
     return 0;
 }
